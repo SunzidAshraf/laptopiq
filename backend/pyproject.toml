@@ -1,7 +1,7 @@
 [project]
 name = "laptopiq"
 version = "0.1.0"
-description = "LaptopIQ: hybrid RAG laptop recommendation platform"
+description = "LaptopIQ: hybrid search laptop recommender with a chat interface"
 requires-python = ">=3.11"
 dependencies = ["pandas>=2.2", "pyarrow>=17", "numpy>=1.26", "fastembed>=0.7,<1",
   "fastapi>=0.115", "uvicorn>=0.30", "httpx>=0.27"]

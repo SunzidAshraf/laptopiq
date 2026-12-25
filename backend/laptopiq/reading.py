@@ -1,7 +1,8 @@
 """Optional: let a language model read what the rules could not.
 
-'My baby wakes up easily' becomes 'quiet'. The model may only pick from the two lists below, and
-anything else it writes is thrown away. It never sees or sets a price, a filter or a laptop.
+'My toddler throws things' becomes 'sturdy build quality'. The model may only pick from the two
+lists below, and anything else it writes is thrown away. It never sees or sets a price, a filter
+or a laptop.
 """
 
 from __future__ import annotations

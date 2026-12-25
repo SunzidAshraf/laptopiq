@@ -127,9 +127,9 @@ above the message box.
 Without a key, the chatbot uses its fixed rules only. To switch the AI on, copy `.env.example` to `.env` and
 fill in `LLM_API_KEY`.
 
-**Reading indirect requests** (`reading.py`). When the rules leave words unread, as in "my baby wakes up
-easily", the message goes to a language model. The model picks from a fixed list of 30 review topics and 8
-uses, here "quiet".
+**Reading indirect requests** (`reading.py`). When the rules leave words unread, as in "my toddler
+throws things", the message goes to a language model. The model picks from a fixed list of 30 review topics
+and 8 uses, here "sturdy build quality".
 
 - Any name that is not in the list is thrown away. The model cannot set a price, filter or brand, or pick a laptop.
 - It can still pick a wrong topic. The answer says what was read, and each part is a tag that can be removed.
