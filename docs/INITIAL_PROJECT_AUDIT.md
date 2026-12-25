@@ -12,7 +12,8 @@ Audit date: 23 December 2026. Figures were measured from the files.
 | `imputed_dataset.csv` | Final dataset, 71 MB |
 | `CSE488_Final_Project_Report` | Course project report (PDF and DOCX) |
 
-**Origin.** The dataset comes from a CSE488 course project. It combines Notebookcheck reviews with
+**Origin.** The dataset was made by four other students for their CSE488 course project, and is used with their
+permission. It combines Notebookcheck reviews with
 a public laptop listing dataset (prices in Indian rupees). LaptopIQ's application code is new.
 The original files are read-only inputs and are not modified.
 

@@ -140,9 +140,11 @@ How these were measured, and what they do not show: [search](docs/SEARCH.md) and
 
 ## Dataset and license
 
-The dataset comes from a CSE488 university course project, done as a team. It combines Notebookcheck reviews
-with a public list of laptop offers. The code in this repository is new and was written individually, with AI
-assistance.
+I got the starting dataset from four students at East West University, who made it for their CSE488 course
+project. I was not part of that team, and I use the dataset with their permission. Thank you to them for sharing
+it. It combines Notebookcheck reviews with a public list of laptop offers.
+
+The code in this repository is new. I wrote it individually, with AI assistance.
 
 The dataset is not included, because it contains third-party review text. The code is under the
 [MIT license](LICENSE), which does not cover the dataset or the laptop data shown in the screenshots and demo.
