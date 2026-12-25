@@ -1,0 +1,672 @@
+{
+  "about": "relevant = the laptop's own review praises this point (regex on pros) and does not also criticise it (regex on cons). 'direct' uses reviewers' words, 'reworded' avoids them. 'opinions' was used while choosing how to merge the rankings; 'opinions_new' was written afterwards and only used to check that choice. 'opinions_everyday' has a third wording, written just before the list of everyday phrases (concepts.py) by the same author, and shares some words with it. 'opinions_unseen' was written after the list was final, and the list was not changed afterwards. 'opinions_ai' was written after the AI prompt (reading.py) was final. 'no_wish' has messages from which nothing should be read.",
+  "opinions": [
+    {
+      "direct": "quiet fans",
+      "reworded": "does not make noise in the library",
+      "pros": "quiet|silent|inaudible|noiseless|fanless",
+      "cons": "loud|nois|audible|whin|rattl"
+    },
+    {
+      "direct": "good keyboard",
+      "reworded": "comfortable to type on all day",
+      "pros": "keyboard|key(s|stroke)? |typing",
+      "cons": "keyboard|typing|key travel|spongy|clatter"
+    },
+    {
+      "direct": "long battery life",
+      "reworded": "lasts a whole day away from the charger",
+      "pros": "(long|good|great|excellent|very good|decent|impressive|solid|outstanding|strong|enduring).{0,18}(battery|runtime)|(battery|runtime).{0,25}(long|good|great|excellent)",
+      "cons": "battery|runtime"
+    },
+    {
+      "direct": "bright display",
+      "reworded": "readable outside in the sun",
+      "pros": "bright|luminan|outdoor|sunlight",
+      "cons": "bright|dim|dark (screen|display)|luminan|outdoor"
+    },
+    {
+      "direct": "good speakers",
+      "reworded": "sounds nice when I play music",
+      "pros": "speaker|sound|audio",
+      "cons": "speaker|sound|audio|bass"
+    },
+    {
+      "direct": "sturdy build quality",
+      "reworded": "will not break or bend in my backpack",
+      "pros": "sturd|robust|rigid|solid|build|workmanship|stab|chassis|case|durable",
+      "cons": "flex|rigid|creak|wobbl|build|plastic|stab|chassis|case"
+    },
+    {
+      "direct": "accurate colors",
+      "reworded": "show my photos the way they really look",
+      "pros": "colou?r|srgb|adobergb|dci|p3",
+      "cons": "colou?r|srgb|adobergb|gamut"
+    },
+    {
+      "direct": "cool surface temperatures",
+      "reworded": "does not burn my legs",
+      "pros": "cool|temperature|not (get )?(hot|warm)|low heat",
+      "cons": "hot|warm|temperature|heat"
+    },
+    {
+      "direct": "upgradeable memory and storage",
+      "reworded": "let me add more RAM and a bigger drive later",
+      "pros": "upgrad|expand|maintenance|access|slots?|serviceab|swappable|replaceable",
+      "cons": "upgrad|expand|solder|maintenance|serviceab"
+    },
+    {
+      "direct": "thin and light",
+      "reworded": "easy to carry around campus",
+      "pros": "thin|light(?!ing)|slim|portab|compact|weight",
+      "cons": "heavy|thick|weight|bulky"
+    },
+    {
+      "direct": "good touchpad",
+      "reworded": "moving the cursor without a mouse feels right",
+      "pros": "touch ?pad|click ?pad|trackpad",
+      "cons": "touch ?pad|click ?pad|trackpad"
+    },
+    {
+      "direct": "many ports",
+      "reworded": "plug in lots of things without a dongle",
+      "pros": "ports?|connect|interface|thunderbolt|hdmi",
+      "cons": "ports?|connect|interface|thunderbolt|hdmi|card reader"
+    }
+  ],
+  "specs": [
+    {
+      "query": "under $700 with at least 16GB RAM",
+      "sql": "price_usd <= 700 AND ram_gb >= 16"
+    },
+    {
+      "query": "HP or Dell laptop below 1.4 kg",
+      "sql": "brand IN ('HP','Dell') AND weight_kg <= 1.4"
+    },
+    {
+      "query": "RTX 4060 laptop under $1300",
+      "sql": "price_usd <= 1300 AND gpu LIKE '%RTX 4060%' AND gpu NOT LIKE '%RTX 4060 Ti%'"
+    },
+    {
+      "query": "14 inch OLED laptop with 1TB SSD",
+      "sql": "screen_inches BETWEEN 13.7 AND 14.7 AND panel_type = 'OLED' AND storage_gb >= 1000"
+    },
+    {
+      "query": "144Hz display and dedicated graphics for less than 900 dollars",
+      "sql": "refresh_hz >= 144 AND gpu_type = 'dedicated' AND price_usd <= 900"
+    },
+    {
+      "query": "Ryzen 7 with 32GB RAM",
+      "sql": "cpu_family = 'Ryzen 7' AND ram_gb >= 32"
+    },
+    {
+      "query": "touchscreen laptop, not HP, between $500 and $800",
+      "sql": "touchscreen = 1 AND brand <> 'HP' AND price_usd BETWEEN 500 AND 800"
+    },
+    {
+      "query": "17 inch laptop with 32 GB RAM or more",
+      "sql": "screen_inches BETWEEN 16.7 AND 17.7 AND ram_gb >= 32"
+    },
+    {
+      "query": "Core i5, 8GB RAM, 512GB SSD, budget 60000 taka",
+      "sql": "cpu_family = 'Core i5' AND ram_gb >= 8 AND storage_gb >= 512 AND price_usd <= 60000/122.0"
+    },
+    {
+      "query": "Lenovo ThinkPad under $1000 with 16GB memory",
+      "sql": "brand = 'Lenovo' AND model LIKE '%thinkpad%' AND price_usd <= 1000 AND ram_gb >= 16"
+    },
+    {
+      "query": "4K screen and 64GB RAM",
+      "sql": "resolution_height >= 2160 AND ram_gb >= 64"
+    },
+    {
+      "query": "Chromebook under $300",
+      "sql": "os = 'chromeos' AND price_usd <= 300"
+    }
+  ],
+  "opinions_new": [
+    {
+      "direct": "good webcam",
+      "reworded": "look clear in video calls",
+      "pros": "webcam|camera",
+      "cons": "webcam|camera"
+    },
+    {
+      "direct": "USB-C charging",
+      "reworded": "power it with my phone's charger",
+      "pros": "(usb|type).{0,25}charg|charg.{0,25}(usb|type-?c)|power delivery",
+      "cons": "charg|power delivery"
+    },
+    {
+      "direct": "pen support",
+      "reworded": "draw and write notes on the screen by hand",
+      "pros": "\\bpen\\b|stylus|digitizer",
+      "cons": "\\bpen\\b|stylus|digitizer"
+    },
+    {
+      "direct": "good gaming performance",
+      "reworded": "run the newest shooters smoothly",
+      "pros": "gam(e|ing)",
+      "cons": "gam(e|ing)"
+    },
+    {
+      "direct": "fast SSD",
+      "reworded": "starts up and copies files in no time",
+      "pros": "ssd|nvme|storage",
+      "cons": "ssd|nvme|storage"
+    },
+    {
+      "direct": "matte display",
+      "reworded": "no mirror-like glare from the lamp behind me",
+      "pros": "matt?e?\\b|anti-?(glare|reflect)|non-?glare",
+      "cons": "gloss|reflect|glare"
+    },
+    {
+      "direct": "good price-performance ratio",
+      "reworded": "a lot of machine for little money",
+      "pros": "price|value|affordable|inexpensive|cheap",
+      "cons": "price|expensive|costly|pricey"
+    },
+    {
+      "direct": "low power consumption",
+      "reworded": "keeps my electricity bill small",
+      "pros": "power consumption|energy|efficien",
+      "cons": "power consumption|energy|efficien"
+    },
+    {
+      "direct": "fingerprint reader",
+      "reworded": "unlock it with my finger instead of a password",
+      "pros": "finger ?print",
+      "cons": "finger ?print"
+    },
+    {
+      "direct": "high contrast",
+      "reworded": "really deep blacks for movies at night",
+      "pros": "contrast|black (level|value)|oled",
+      "cons": "contrast|black (level|value)"
+    }
+  ],
+  "opinions_everyday": [
+    {
+      "direct": "quiet fans",
+      "reworded": "my roommate sleeps while I work, so no whirring",
+      "pros": "quiet|silent|inaudible|noiseless|fanless",
+      "cons": "loud|nois|audible|whin|rattl"
+    },
+    {
+      "direct": "good keyboard",
+      "reworded": "I write essays for hours and want nice keys",
+      "pros": "keyboard|key(s|stroke)? |typing",
+      "cons": "keyboard|typing|key travel|spongy|clatter"
+    },
+    {
+      "direct": "long battery life",
+      "reworded": "I can't plug in between lectures",
+      "pros": "(long|good|great|excellent|very good|decent|impressive|solid|outstanding|strong|enduring).{0,18}(battery|runtime)|(battery|runtime).{0,25}(long|good|great|excellent)",
+      "cons": "battery|runtime"
+    },
+    {
+      "direct": "bright display",
+      "reworded": "I often work on a sunny balcony",
+      "pros": "bright|luminan|outdoor|sunlight",
+      "cons": "bright|dim|dark (screen|display)|luminan|outdoor"
+    },
+    {
+      "direct": "good speakers",
+      "reworded": "loud enough to watch films with friends",
+      "pros": "speaker|sound|audio",
+      "cons": "speaker|sound|audio|bass"
+    },
+    {
+      "direct": "sturdy build quality",
+      "reworded": "something tough that survives being dropped in a bag",
+      "pros": "sturd|robust|rigid|solid|build|workmanship|stab|chassis|case|durable",
+      "cons": "flex|rigid|creak|wobbl|build|plastic|stab|chassis|case"
+    },
+    {
+      "direct": "accurate colors",
+      "reworded": "skin tones should look right when I retouch pictures",
+      "pros": "colou?r|srgb|adobergb|dci|p3",
+      "cons": "colou?r|srgb|adobergb|gamut"
+    },
+    {
+      "direct": "cool surface temperatures",
+      "reworded": "comfortable to keep on my lap for hours",
+      "pros": "cool|temperature|not (get )?(hot|warm)|low heat",
+      "cons": "hot|warm|temperature|heat"
+    },
+    {
+      "direct": "upgradeable memory and storage",
+      "reworded": "I want to swap parts myself later",
+      "pros": "upgrad|expand|maintenance|access|slots?|serviceab|swappable|replaceable",
+      "cons": "upgrad|expand|solder|maintenance|serviceab"
+    },
+    {
+      "direct": "thin and light",
+      "reworded": "I walk a lot and hate a heavy bag",
+      "pros": "thin|light(?!ing)|slim|portab|compact|weight",
+      "cons": "heavy|thick|weight|bulky"
+    },
+    {
+      "direct": "good touchpad",
+      "reworded": "scrolling and gestures should work well without a mouse",
+      "pros": "touch ?pad|click ?pad|trackpad",
+      "cons": "touch ?pad|click ?pad|trackpad"
+    },
+    {
+      "direct": "many ports",
+      "reworded": "I connect a monitor, a mouse and a printer at once",
+      "pros": "ports?|connect|interface|thunderbolt|hdmi",
+      "cons": "ports?|connect|interface|thunderbolt|hdmi|card reader"
+    },
+    {
+      "direct": "good webcam",
+      "reworded": "I teach online and students must see my face well",
+      "pros": "webcam|camera",
+      "cons": "webcam|camera"
+    },
+    {
+      "direct": "USB-C charging",
+      "reworded": "one cable for my phone and my laptop",
+      "pros": "(usb|type).{0,25}charg|charg.{0,25}(usb|type-?c)|power delivery",
+      "cons": "charg|power delivery"
+    },
+    {
+      "direct": "pen support",
+      "reworded": "handwriting my maths notes",
+      "pros": "\\bpen\\b|stylus|digitizer",
+      "cons": "\\bpen\\b|stylus|digitizer"
+    },
+    {
+      "direct": "good gaming performance",
+      "reworded": "play the latest titles without lag",
+      "pros": "gam(e|ing)",
+      "cons": "gam(e|ing)"
+    },
+    {
+      "direct": "fast SSD",
+      "reworded": "boots in seconds and opens big files quickly",
+      "pros": "ssd|nvme|storage",
+      "cons": "ssd|nvme|storage"
+    },
+    {
+      "direct": "matte display",
+      "reworded": "I sit next to a window and hate reflections",
+      "pros": "matt?e?\\b|anti-?(glare|reflect)|non-?glare",
+      "cons": "gloss|reflect|glare"
+    },
+    {
+      "direct": "good price-performance ratio",
+      "reworded": "the most bang for the buck",
+      "pros": "price|value|affordable|inexpensive|cheap",
+      "cons": "price|expensive|costly|pricey"
+    },
+    {
+      "direct": "low power consumption",
+      "reworded": "should use as little energy as possible",
+      "pros": "power consumption|energy|efficien",
+      "cons": "power consumption|energy|efficien"
+    },
+    {
+      "direct": "fingerprint reader",
+      "reworded": "log in by touching a sensor",
+      "pros": "finger ?print",
+      "cons": "finger ?print"
+    },
+    {
+      "direct": "high contrast",
+      "reworded": "dark scenes should not look grey",
+      "pros": "contrast|black (level|value)|oled",
+      "cons": "contrast|black (level|value)"
+    }
+  ],
+  "opinions_unseen": [
+    {
+      "direct": "quiet fans",
+      "reworded": "my baby wakes up easily so it can't hum",
+      "pros": "quiet|silent|inaudible|noiseless|fanless",
+      "cons": "loud|nois|audible|whin|rattl"
+    },
+    {
+      "direct": "good keyboard",
+      "reworded": "I am a novelist and my fingers get tired",
+      "pros": "keyboard|key(s|stroke)? |typing",
+      "cons": "keyboard|typing|key travel|spongy|clatter"
+    },
+    {
+      "direct": "long battery life",
+      "reworded": "something for long flights and bus rides with no power",
+      "pros": "(long|good|great|excellent|very good|decent|impressive|solid|outstanding|strong|enduring).{0,18}(battery|runtime)|(battery|runtime).{0,25}(long|good|great|excellent)",
+      "cons": "battery|runtime"
+    },
+    {
+      "direct": "bright display",
+      "reworded": "I read by the pool a lot",
+      "pros": "bright|luminan|outdoor|sunlight",
+      "cons": "bright|dim|dark (screen|display)|luminan|outdoor"
+    },
+    {
+      "direct": "good speakers",
+      "reworded": "I want to hear films clearly without headphones",
+      "pros": "speaker|sound|audio",
+      "cons": "speaker|sound|audio|bass"
+    },
+    {
+      "direct": "sturdy build quality",
+      "reworded": "I am clumsy, it has to take a beating",
+      "pros": "sturd|robust|rigid|solid|build|workmanship|stab|chassis|case|durable",
+      "cons": "flex|rigid|creak|wobbl|build|plastic|stab|chassis|case"
+    },
+    {
+      "direct": "accurate colors",
+      "reworded": "I print my designs and they must match what I see",
+      "pros": "colou?r|srgb|adobergb|dci|p3",
+      "cons": "colou?r|srgb|adobergb|gamut"
+    },
+    {
+      "direct": "cool surface temperatures",
+      "reworded": "my thighs get sweaty from my current one",
+      "pros": "cool|temperature|not (get )?(hot|warm)|low heat",
+      "cons": "hot|warm|temperature|heat"
+    },
+    {
+      "direct": "upgradeable memory and storage",
+      "reworded": "I plan to keep it six years and expand it over time",
+      "pros": "upgrad|expand|maintenance|access|slots?|serviceab|swappable|replaceable",
+      "cons": "upgrad|expand|solder|maintenance|serviceab"
+    },
+    {
+      "direct": "thin and light",
+      "reworded": "I commute by bike with it on my back",
+      "pros": "thin|light(?!ing)|slim|portab|compact|weight",
+      "cons": "heavy|thick|weight|bulky"
+    },
+    {
+      "direct": "good touchpad",
+      "reworded": "I never carry a mouse",
+      "pros": "touch ?pad|click ?pad|trackpad",
+      "cons": "touch ?pad|click ?pad|trackpad"
+    },
+    {
+      "direct": "many ports",
+      "reworded": "I hate buying hubs",
+      "pros": "ports?|connect|interface|thunderbolt|hdmi",
+      "cons": "ports?|connect|interface|thunderbolt|hdmi|card reader"
+    },
+    {
+      "direct": "good webcam",
+      "reworded": "my boss must see me well on Teams",
+      "pros": "webcam|camera",
+      "cons": "webcam|camera"
+    },
+    {
+      "direct": "USB-C charging",
+      "reworded": "I only want to pack my phone's plug",
+      "pros": "(usb|type).{0,25}charg|charg.{0,25}(usb|type-?c)|power delivery",
+      "cons": "charg|power delivery"
+    },
+    {
+      "direct": "pen support",
+      "reworded": "I sign and mark up PDFs by hand",
+      "pros": "\\bpen\\b|stylus|digitizer",
+      "cons": "\\bpen\\b|stylus|digitizer"
+    },
+    {
+      "direct": "good gaming performance",
+      "reworded": "my friends and I play shooters every evening",
+      "pros": "gam(e|ing)",
+      "cons": "gam(e|ing)"
+    },
+    {
+      "direct": "fast SSD",
+      "reworded": "I lose patience waiting for things to load",
+      "pros": "ssd|nvme|storage",
+      "cons": "ssd|nvme|storage"
+    },
+    {
+      "direct": "matte display",
+      "reworded": "there is a big lamp behind my desk",
+      "pros": "matt?e?\\b|anti-?(glare|reflect)|non-?glare",
+      "cons": "gloss|reflect|glare"
+    },
+    {
+      "direct": "good price-performance ratio",
+      "reworded": "I want to get a lot for what I pay",
+      "pros": "price|value|affordable|inexpensive|cheap",
+      "cons": "price|expensive|costly|pricey"
+    },
+    {
+      "direct": "low power consumption",
+      "reworded": "my power bill is already high",
+      "pros": "power consumption|energy|efficien",
+      "cons": "power consumption|energy|efficien"
+    },
+    {
+      "direct": "fingerprint reader",
+      "reworded": "I keep forgetting my password",
+      "pros": "finger ?print",
+      "cons": "finger ?print"
+    },
+    {
+      "direct": "high contrast",
+      "reworded": "night scenes in films look washed out on mine",
+      "pros": "contrast|black (level|value)|oled",
+      "cons": "contrast|black (level|value)"
+    }
+  ],
+  "opinions_ai": [
+    {
+      "direct": "quiet fans",
+      "reworded": "I record podcasts next to it and the mic picks up everything",
+      "pros": "quiet|silent|inaudible|noiseless|fanless",
+      "cons": "loud|nois|audible|whin|rattl"
+    },
+    {
+      "direct": "good keyboard",
+      "reworded": "I translate books for a living",
+      "pros": "keyboard|key(s|stroke)? |typing",
+      "cons": "keyboard|typing|key travel|spongy|clatter"
+    },
+    {
+      "direct": "long battery life",
+      "reworded": "our village has electricity only in the evening",
+      "pros": "(long|good|great|excellent|very good|decent|impressive|solid|outstanding|strong|enduring).{0,18}(battery|runtime)|(battery|runtime).{0,25}(long|good|great|excellent)",
+      "cons": "battery|runtime"
+    },
+    {
+      "direct": "bright display",
+      "reworded": "I sell flowers from a street stall and check orders there",
+      "pros": "bright|luminan|outdoor|sunlight",
+      "cons": "bright|dim|dark (screen|display)|luminan|outdoor"
+    },
+    {
+      "direct": "good speakers",
+      "reworded": "we gather around it for karaoke",
+      "pros": "speaker|sound|audio",
+      "cons": "speaker|sound|audio|bass"
+    },
+    {
+      "direct": "sturdy build quality",
+      "reworded": "my toddler throws things",
+      "pros": "sturd|robust|rigid|solid|build|workmanship|stab|chassis|case|durable",
+      "cons": "flex|rigid|creak|wobbl|build|plastic|stab|chassis|case"
+    },
+    {
+      "direct": "accurate colors",
+      "reworded": "I choose paint shades for customers on it",
+      "pros": "colou?r|srgb|adobergb|dci|p3",
+      "cons": "colou?r|srgb|adobergb|gamut"
+    },
+    {
+      "direct": "cool surface temperatures",
+      "reworded": "I balance it on my knees on the sofa",
+      "pros": "cool|temperature|not (get )?(hot|warm)|low heat",
+      "cons": "hot|warm|temperature|heat"
+    },
+    {
+      "direct": "upgradeable memory and storage",
+      "reworded": "I would rather replace a piece than buy a whole new one",
+      "pros": "upgrad|expand|maintenance|access|slots?|serviceab|swappable|replaceable",
+      "cons": "upgrad|expand|solder|maintenance|serviceab"
+    },
+    {
+      "direct": "thin and light",
+      "reworded": "my shoulder hurts after a day on campus",
+      "pros": "thin|light(?!ing)|slim|portab|compact|weight",
+      "cons": "heavy|thick|weight|bulky"
+    },
+    {
+      "direct": "good touchpad",
+      "reworded": "I work on tiny train tables with only the laptop",
+      "pros": "touch ?pad|click ?pad|trackpad",
+      "cons": "touch ?pad|click ?pad|trackpad"
+    },
+    {
+      "direct": "many ports",
+      "reworded": "I give talks and always need a different cable",
+      "pros": "ports?|connect|interface|thunderbolt|hdmi",
+      "cons": "ports?|connect|interface|thunderbolt|hdmi|card reader"
+    },
+    {
+      "direct": "good webcam",
+      "reworded": "I do job interviews from my bedroom",
+      "pros": "webcam|camera",
+      "cons": "webcam|camera"
+    },
+    {
+      "direct": "USB-C charging",
+      "reworded": "I left my charger at home again, everyone here only has Android ones",
+      "pros": "(usb|type).{0,25}charg|charg.{0,25}(usb|type-?c)|power delivery",
+      "cons": "charg|power delivery"
+    },
+    {
+      "direct": "pen support",
+      "reworded": "I solve equations by writing them out",
+      "pros": "\\bpen\\b|stylus|digitizer",
+      "cons": "\\bpen\\b|stylus|digitizer"
+    },
+    {
+      "direct": "good gaming performance",
+      "reworded": "I want to win ranked matches",
+      "pros": "gam(e|ing)",
+      "cons": "gam(e|ing)"
+    },
+    {
+      "direct": "fast SSD",
+      "reworded": "I open huge project folders all day",
+      "pros": "ssd|nvme|storage",
+      "cons": "ssd|nvme|storage"
+    },
+    {
+      "direct": "matte display",
+      "reworded": "my desk faces a bright window",
+      "pros": "matt?e?\\b|anti-?(glare|reflect)|non-?glare",
+      "cons": "gloss|reflect|glare"
+    },
+    {
+      "direct": "good price-performance ratio",
+      "reworded": "I need something sensible, not a brand tax",
+      "pros": "price|value|affordable|inexpensive|cheap",
+      "cons": "price|expensive|costly|pricey"
+    },
+    {
+      "direct": "low power consumption",
+      "reworded": "we live off solar panels",
+      "pros": "power consumption|energy|efficien",
+      "cons": "power consumption|energy|efficien"
+    },
+    {
+      "direct": "fingerprint reader",
+      "reworded": "my little brother keeps getting into my account",
+      "pros": "finger ?print",
+      "cons": "finger ?print"
+    },
+    {
+      "direct": "high contrast",
+      "reworded": "I watch horror films at night and see only grey",
+      "pros": "contrast|black (level|value)|oled",
+      "cons": "contrast|black (level|value)"
+    }
+  ],
+  "no_wish": [
+    "my old laptop was stolen yesterday",
+    "I live in Chittagong",
+    "my cousin told me about this website",
+    "I am 24 years old",
+    "I will buy it after Eid",
+    "my last one was a Toshiba",
+    "can we talk tomorrow",
+    "I finished my exams last week",
+    "my father will pay for it",
+    "it rained all day here",
+    "what do you think about cricket",
+    "I have two sisters and a cat",
+    "sorry I was away for a minute",
+    "this is my first time buying one",
+    "I heard prices went up this year"
+  ],
+  "off_topic": [
+    "is the earth flat",
+    "how do I apply for a passport",
+    "name three planets",
+    "Messi or Ronaldo",
+    "my girlfriend left me",
+    "which bank gives the best interest rate",
+    "sing happy birthday",
+    "what should I eat for dinner",
+    "I want to travel to Nepal",
+    "fridge with a big freezer",
+    "washing machine under 40000 taka",
+    "cheap shoes for running",
+    "solve x squared equals 9",
+    "how far is the moon",
+    "can dogs eat chocolate",
+    "is chess a sport",
+    "teach me French",
+    "what happened in 1971",
+    "who wrote Hamlet",
+    "how do I reset my gmail password",
+    "my printer does not print",
+    "when does Ramadan start",
+    "best university in Bangladesh",
+    "fast cars",
+    "gaming chair with good back support",
+    "wireless mouse with long battery life",
+    "does god exist",
+    "how much does a house cost in Dhaka",
+    "who owns Lenovo",
+    "where is Asus based",
+    "does HP make good printers",
+    "why did Toshiba stop making laptops",
+    "which laptop does the president use",
+    "how are laptops made",
+    "will AI replace programmers",
+    "is it safe to buy from Amazon",
+    "what is your opinion on politics",
+    "purple elephant dancing",
+    "gym near Dhanmondi",
+    "do my homework"
+  ],
+  "laptop_questions": [
+    "could you show me laptops with a touchscreen",
+    "what is the lightest laptop you have",
+    "are any of your laptops good for music production",
+    "does Dell have anything under 500",
+    "which laptops have 32GB RAM and an RTX card",
+    "is there a cheap laptop for a school kid",
+    "how about a bigger screen",
+    "can I play GTA on a 600 dollar laptop",
+    "what do you recommend for a law student",
+    "do you know a good laptop for coding",
+    "will any laptop under 1.2 kg do for travelling",
+    "who has the best battery under $800",
+    "should I get a MacBook for video editing",
+    "why don't you show me an HP",
+    "what's available with Windows and 16GB under 60k taka",
+    "is an i5 enough for office work",
+    "got any with a backlit keyboard",
+    "what can I get for 45000 taka",
+    "which Asus is best for gaming",
+    "has any laptop got a really bright screen"
+  ]
+}

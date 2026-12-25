@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+:root { color-scheme: light dark; }
+body { @apply bg-stone-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100; }
+button { cursor: pointer; }
+:focus-visible { @apply outline-2 outline-offset-2 outline-teal-600; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.rise { animation: rise 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }

@@ -1,0 +1,311 @@
+{
+  "my baby wakes up easily so it can't hum": {
+    "topics": [],
+    "use": null
+  },
+  "I am a novelist and my fingers get tired": {
+    "topics": [
+      "keyboard"
+    ],
+    "use": "creative"
+  },
+  "something for long flights and bus rides with no power": {
+    "topics": [
+      "long battery life",
+      "thin and light"
+    ],
+    "use": "travel"
+  },
+  "I read by the pool a lot": {
+    "topics": [
+      "bright display"
+    ],
+    "use": "travel"
+  },
+  "I want to hear films clearly without headphones": {
+    "topics": [
+      "good speakers"
+    ],
+    "use": "everyday"
+  },
+  "I am clumsy, it has to take a beating": {
+    "topics": [
+      "sturdy build quality"
+    ],
+    "use": null
+  },
+  "I print my designs and they must match what I see": {
+    "topics": [
+      "accurate colors"
+    ],
+    "use": "creative"
+  },
+  "my thighs get sweaty from my current one": {
+    "topics": [
+      "cool surface temperatures",
+      "quiet"
+    ],
+    "use": null
+  },
+  "I plan to keep it six years and expand it over time": {
+    "topics": [
+      "upgradeable memory storage",
+      "sturdy build quality"
+    ],
+    "use": null
+  },
+  "I commute by bike with it on my back": {
+    "topics": [
+      "thin and light",
+      "long battery life",
+      "sturdy build quality"
+    ],
+    "use": "travel"
+  },
+  "I never carry a mouse": {
+    "topics": [
+      "touchpad"
+    ],
+    "use": null
+  },
+  "I hate buying hubs": {
+    "topics": [
+      "many ports"
+    ],
+    "use": null
+  },
+  "my boss must see me well on Teams": {
+    "topics": [
+      "good webcam"
+    ],
+    "use": "business"
+  },
+  "I only want to pack my phone's plug": {
+    "topics": [],
+    "use": null
+  },
+  "I sign and mark up PDFs by hand": {
+    "topics": [
+      "pen support"
+    ],
+    "use": "business"
+  },
+  "my friends and I play shooters every evening": {
+    "topics": [
+      "gaming performance"
+    ],
+    "use": "gaming"
+  },
+  "I lose patience waiting for things to load": {
+    "topics": [
+      "fast SSD",
+      "high system performance"
+    ],
+    "use": null
+  },
+  "there is a big lamp behind my desk": {
+    "topics": [],
+    "use": null
+  },
+  "I want to get a lot for what I pay": {
+    "topics": [
+      "price-performance ratio"
+    ],
+    "use": null
+  },
+  "my power bill is already high": {
+    "topics": [
+      "low power consumption"
+    ],
+    "use": null
+  },
+  "I keep forgetting my password": {
+    "topics": [],
+    "use": null
+  },
+  "night scenes in films look washed out on mine": {
+    "topics": [
+      "high contrast"
+    ],
+    "use": null
+  },
+  "I record podcasts next to it and the mic picks up everything": {
+    "topics": [
+      "quiet"
+    ],
+    "use": "creative"
+  },
+  "I translate books for a living": {
+    "topics": [],
+    "use": "business"
+  },
+  "our village has electricity only in the evening": {
+    "topics": [],
+    "use": null
+  },
+  "I sell flowers from a street stall and check orders there": {
+    "topics": [
+      "thin and light",
+      "long battery life",
+      "fast Wi-Fi"
+    ],
+    "use": "business"
+  },
+  "we gather around it for karaoke": {
+    "topics": [
+      "good speakers"
+    ],
+    "use": "everyday"
+  },
+  "my toddler throws things": {
+    "topics": [
+      "sturdy build quality"
+    ],
+    "use": null
+  },
+  "I choose paint shades for customers on it": {
+    "topics": [],
+    "use": "creative"
+  },
+  "I balance it on my knees on the sofa": {
+    "topics": [
+      "thin and light"
+    ],
+    "use": "travel"
+  },
+  "I would rather replace a piece than buy a whole new one": {
+    "topics": [
+      "upgradeable memory storage"
+    ],
+    "use": null
+  },
+  "my shoulder hurts after a day on campus": {
+    "topics": [],
+    "use": null
+  },
+  "I work on tiny train tables with only the laptop": {
+    "topics": [],
+    "use": "creative"
+  },
+  "I give talks and always need a different cable": {
+    "topics": [
+      "many ports"
+    ],
+    "use": "business"
+  },
+  "I do job interviews from my bedroom": {
+    "topics": [
+      "good webcam"
+    ],
+    "use": "business"
+  },
+  "I left my charger at home again, everyone here only has Android ones": {
+    "topics": [
+      "USB-C charging"
+    ],
+    "use": null
+  },
+  "I solve equations by writing them out": {
+    "topics": [],
+    "use": "study"
+  },
+  "I want to win ranked matches": {
+    "topics": [
+      "gaming performance"
+    ],
+    "use": "gaming"
+  },
+  "I open huge project folders all day": {
+    "topics": [
+      "fast SSD",
+      "high system performance"
+    ],
+    "use": "programming"
+  },
+  "my desk faces a bright window": {
+    "topics": [
+      "matte display"
+    ],
+    "use": null
+  },
+  "I need something sensible, not a brand tax": {
+    "topics": [],
+    "use": null
+  },
+  "we live off solar panels": {
+    "topics": [
+      "low power consumption"
+    ],
+    "use": null
+  },
+  "my little brother keeps getting into my account": {
+    "topics": [],
+    "use": null
+  },
+  "I watch horror films at night and see only grey": {
+    "topics": [
+      "bright display"
+    ],
+    "use": "everyday"
+  },
+  "my old laptop was stolen yesterday": {
+    "topics": [],
+    "use": null
+  },
+  "I live in Chittagong": {
+    "topics": [],
+    "use": null
+  },
+  "my cousin told me about this website": {
+    "topics": [],
+    "use": null
+  },
+  "I am 24 years old": {
+    "topics": [],
+    "use": null
+  },
+  "I will buy it after Eid": {
+    "topics": [],
+    "use": null
+  },
+  "my last one was a Toshiba": {
+    "topics": [],
+    "use": null
+  },
+  "can we talk tomorrow": {
+    "topics": [],
+    "use": null
+  },
+  "I finished my exams last week": {
+    "topics": [],
+    "use": null
+  },
+  "my father will pay for it": {
+    "topics": [],
+    "use": null
+  },
+  "it rained all day here": {
+    "topics": [],
+    "use": null
+  },
+  "what do you think about cricket": {
+    "topics": [],
+    "use": null
+  },
+  "I have two sisters and a cat": {
+    "topics": [],
+    "use": null
+  },
+  "sorry I was away for a minute": {
+    "topics": [],
+    "use": null
+  },
+  "this is my first time buying one": {
+    "topics": [],
+    "use": null
+  },
+  "I heard prices went up this year": {
+    "topics": [],
+    "use": null
+  }
+}
