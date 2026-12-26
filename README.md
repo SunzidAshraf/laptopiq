@@ -6,6 +6,8 @@ A chatbot that helps you choose a laptop. Describe what you need in your own wor
 among 8,462 laptops, explains each one, and follows up on "cheaper" or "compare the first two". You can also
 browse all laptops with filters, and open a full page for each one.
 
+**[Try the live app](https://laptopiq-demo.onrender.com/)** (free hosting: if it is asleep, it takes about a minute to start).
+
 ![Demo: asking for a gaming laptop, following up, comparing, browsing and asking about one laptop](docs/images/demo.gif)
 
 The same demo as a [sharper video to download](docs/demo.mp4) (69 seconds, no sound needed).
@@ -16,8 +18,8 @@ The same demo as a [sharper video to download](docs/demo.mp4) (69 seconds, no so
 | **Browse with exact filters** | **One laptop, with every score** |
 | ![The list of laptops with filters for budget, brand and RAM](docs/images/browse.png) | ![The page of one laptop with its specs and the reasons for its score](docs/images/laptop.png) |
 
-**Status:** it works on your own computer and is not deployed. Prices come from the dataset and are
-not today's prices.
+**Status:** working, with a live app. The live app shows short labels, such as "quiet", in place of the
+review text, and runs without an AI model. Prices come from the dataset and are not today's prices.
 
 ## How it works
 
