@@ -6,6 +6,7 @@
 # Data: contains third-party review text, never commit
 data/raw/
 data/processed/
+data/demo/
 
 # Python
 .venv/

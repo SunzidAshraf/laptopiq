@@ -1,0 +1,11 @@
+# Only what the demo needs. The full dataset must never get into the image.
+*
+!backend/pyproject.toml
+!backend/laptopiq
+!frontend
+!data/demo
+**/node_modules
+**/dist
+**/__pycache__
+**/*.egg-info
+**/.env*
