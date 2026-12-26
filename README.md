@@ -19,7 +19,7 @@ The same demo as a [sharper video to download](docs/demo.mp4) (69 seconds, no so
 | ![The list of laptops with filters for budget, brand and RAM](docs/images/browse.png) | ![The page of one laptop with its specs and the reasons for its score](docs/images/laptop.png) |
 
 **Status:** working, with a live app. The live app shows short labels, such as "quiet", in place of the
-review text, and runs without an AI model. Prices come from the dataset and are not today's prices.
+review text, and runs without an AI model ([how the demo is made](docs/DEMO.md)). Prices come from the dataset and are not today's prices.
 
 ## How it works
 

@@ -1,5 +1,7 @@
 # The public demo
 
+Live at https://laptopiq-demo.onrender.com/.
+
 The dataset contains review text that belongs to its publisher, so the public demo never contains it.
 `python -m laptopiq.data.demo` copies the catalogue and replaces every liked or disliked point with one of
 58 short labels, such as "quiet" or "dim display". A point that fits no label is left out, and when a
