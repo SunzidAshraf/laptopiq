@@ -6,7 +6,7 @@ import { Header } from "../components/Header";
 import { List, LowPrice, ScoreParts } from "../components/LaptopCard";
 import { Link } from "../components/Link";
 import { SmallCard } from "../components/SmallCard";
-import { SPECS, storage } from "../format";
+import { reviewSource, SPECS, storage } from "../format";
 import { restoreScroll } from "../router";
 import { useGet } from "../useGet";
 
@@ -147,7 +147,7 @@ export function LaptopPage({ id, query, address, onAsk, back }: {
                     </div>
                   ) : <p>There is no review of this laptop in the data.</p>}
                   <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">
-                    {laptop.has_own_review ? "Specs and review points: Notebookcheck."
+                    {laptop.has_own_review ? reviewSource(laptop)
                       : "Specs: public laptop listings."}
                   </p>
                 </Card>

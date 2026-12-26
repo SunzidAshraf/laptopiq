@@ -20,4 +20,4 @@ line-length = 100
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
-"laptopiq/{chat,search/query,search/concepts}.py" = ["E501"]  # long patterns are easier to read on one line
+"laptopiq/{chat,data/demo,search/query,search/concepts}.py" = ["E501"]  # long patterns are easier to read on one line

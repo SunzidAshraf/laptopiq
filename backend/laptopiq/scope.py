@@ -161,7 +161,7 @@ _IN_REVIEWS = (
 
 
 def from_review(question: str, pros: list[str], cons: list[str], reviewed: bool,
-                strict: bool = False) -> str:
+                strict: bool = False, quote: bool = True) -> str:
     """What the laptop's own review says about the question, or that this is not known."""
     for asked, words, name in _IN_REVIEWS:
         if not re.search(rf"\b(?:{asked})\b", question, re.I):
@@ -172,8 +172,9 @@ def from_review(question: str, pros: list[str], cons: list[str], reviewed: bool,
         bad = [c for c in cons if re.search(words, c, re.I)][:3]
         if not good and not bad:
             return f"I don't know about {name}: its review summary doesn't mention it. "
-        said = [f"liked “{'”, “'.join(good)}”"] if good else []
-        said += [f"complained about “{'”, “'.join(bad)}”"] if bad else []
+        start, between, end = ("“", "”, “", "”") if quote else ("", ", ", "")
+        said = [f"liked {start}{between.join(good)}{end}"] if good else []
+        said += [f"complained about {start}{between.join(bad)}{end}"] if bad else []
         return f"About {name}, its review {' and '.join(said)}. "
     if strict or re.search(r"\b(?:good|better|best|worth|okay|ok|recommend\w*|why|about|details?|"
                            r"more|score)\b|"

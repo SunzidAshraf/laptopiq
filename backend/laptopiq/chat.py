@@ -240,6 +240,10 @@ class Assistant:
             for w in re.findall(r"[a-z]+", " ".join(t or "" for t in row).lower())}
         for (model,) in con.execute("SELECT model FROM laptops"):  # 'PenBook' is not a mistake
             self._real_words.update(re.findall(r"[a-z]+", model.lower()))
+        # A public demo holds short labels instead of review text, so it must not call them quotes.
+        about = dict(con.execute("SELECT key, value FROM dataset_meta"))
+        self.labels_only = about.get("review_text") == "labels"
+        self._real_words.update(about.get("words", "").split())
         words: Counter[str] = Counter()
         for (pros,) in con.execute("SELECT pros FROM reviews"):
             words.update(set(re.findall(r"[a-z]+", (pros or "").lower())))
@@ -484,7 +488,8 @@ class Assistant:
                 state = replace(state, use=use)
             asked = any(re.search(pattern, low) for pattern, *_ in _ASKED)
             if use or asked or from_review(low, [], [], False, strict=True) or not self._understood(text):
-                return self._details(self._focus(state), state, low)
+                picked = self._pointed_at(low, state)  # 'how is the battery of the second one?'
+                return self._details(picked[0] if len(picked) == 1 else self._focus(state), state, low)
         if re.search(r"\b(?:about|details?|more on|explain|why|is|does|how)\b", low) \
                 and not re.search(r"\b(?:what|how) about\b", low):
             asked_words = set(re.findall(r"[a-z0-9]{2,}", low))
@@ -851,7 +856,8 @@ class Assistant:
             query, limit=SHOWN, by_price=state.by_price, allow_empty=True,
             prefer=lambda ids: self._recommender.ranking(use, ids, state.ignore_price),
             skip_families=state.seen if more else (),
-            fit_weight=3 if state.ignore_price else 1,
+            # Labels match many laptops equally well, so the fit has to decide more often.
+            fit_weight=3 if state.ignore_price else 2 if self.labels_only else 1,
             unsuited=lambda ids: self._recommender.unsuited(use, ids))
         if more and not found.hits:
             return Reply("message", "That was the last one that fits. Removing a condition would "
@@ -901,7 +907,8 @@ class Assistant:
         text = f"{opening} My first pick{purpose} is the **{top['model']}** at " \
                f"{top['price'] or 'an unknown price'}.{why}"
         if top["praise"]:
-            text += f" Its review mentions “{top['praise'][0]}”."
+            text += f" Its review liked: {top['praise'][0]}." if self.labels_only else \
+                    f" Its review mentions “{top['praise'][0]}”."
         if state.text and found.reviewed == 0:
             text += f" None of these has a review in my data, so I could not check “{state.text}”."
         elif state.text and found.reviewed is not None and found.reviewed < SHOWN:
@@ -945,18 +952,19 @@ class Assistant:
         answer = self._answer(asked, card)
         if is_question(asked) and not self._use(asked)[0]:
             review = card["pros"], card["cons"], card["has_own_review"]
+            quote = not self.labels_only
             if not answer:
                 listed = from_listing(asked, card["listed"])
-                said = from_review(asked, *review, strict=bool(listed))
+                said = from_review(asked, *review, strict=bool(listed), quote=quote)
                 if listed and said.startswith("I don't"):
                     said = "I don't know how good that is: no review in my data mentions it. " \
                         if re.search(r"good|bad|quality|how (?:is|are)|loud|clear|nice", asked) else ""
                 answer = listed + said
             elif re.search(r"screen|display", asked) and re.search(
                     r"colou?r|accura|bright|sharp|good|quality|nice|outdoor|sun", asked):
-                answer = from_review(asked, *review)  # the size does not answer that
+                answer = from_review(asked, *review, quote=quote)  # the size does not answer that
             elif re.search(r"battery|screen|display", asked):  # what reviewers said about it, if anything
-                said = from_review(asked, *review, strict=True)
+                said = from_review(asked, *review, strict=True, quote=quote)
                 answer += "" if said.startswith("I don't") else said
         text = answer + f"**{card['model']}** scores {fit['score']} out of 100 for {fit['label']}."
         if strong:
@@ -1057,7 +1065,7 @@ class Assistant:
             "listed": {name: row[name] or "" for name in ("connectivity", "camera", "extras")},
             "low_price": laptop in self._low, "has_own_review": bool(row["has_own_review"]),
             "fit": asdict(fit), "reasons": self._reasons(row, fit.parts), "praise": list(praise),
-            "pros": pros, "cons": cons, "similar_models": similar, "misses": misses,
+            "pros": pros, "cons": cons, "labels_only": self.labels_only, "similar_models": similar, "misses": misses,
         }
 
     @staticmethod

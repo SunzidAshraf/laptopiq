@@ -24,6 +24,11 @@ export const SPECS: [string, (l: Laptop) => string][] = [
   ["Touchscreen", (l) => (l.touchscreen === null ? UNKNOWN : l.touchscreen ? "Yes" : "No")],
 ];
 
+/** Where the specs and review points come from. The public demo has labels, never review text. */
+export const reviewSource = (l: Laptop) => (l.labels_only
+  ? "Specs: Notebookcheck. The review points are short labels made for this demo, not quotes."
+  : "Specs and review points: Notebookcheck.");
+
 /** One removable tag for each condition, with the state that is left when it is removed. */
 export function tags(state: ChatState): { label: string; without: ChatState }[] {
   return [

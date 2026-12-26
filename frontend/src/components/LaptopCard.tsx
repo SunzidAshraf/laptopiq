@@ -2,7 +2,7 @@ import { ChevronDown, Quote, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
 import type { Laptop } from "../api";
 import { laptopAddress } from "../browse";
-import { SPECS, storage } from "../format";
+import { reviewSource, SPECS, storage } from "../format";
 import { Link } from "./Link";
 
 export function ScoreParts({ laptop }: { laptop: Laptop }) {
@@ -109,7 +109,7 @@ export function LaptopCard({ laptop, place, startOpen = false }: {
           <List title="Reviewers liked" items={laptop.pros} />
           <List title="Reviewers disliked" items={laptop.cons} />
           <p className="text-xs text-stone-500 dark:text-stone-400">
-            {laptop.has_own_review ? "Specs and review points: Notebookcheck." :
+            {laptop.has_own_review ? reviewSource(laptop) :
               "Source: public laptop listings. No review in the data."}
             {laptop.similar_models > 0 && ` ${laptop.similar_models} similar models also match.`}
           </p>

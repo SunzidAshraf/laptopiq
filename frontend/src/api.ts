@@ -60,6 +60,7 @@ export interface Laptop {
   praise: string[];
   pros: string[];
   cons: string[];
+  labels_only: boolean; // short labels in place of the review's own words
   similar_models: number;
   misses: string;
 }

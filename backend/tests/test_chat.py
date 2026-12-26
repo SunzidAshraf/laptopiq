@@ -427,3 +427,12 @@ def test_a_full_name_finds_that_laptop_also_when_it_is_not_on_the_page(bot):
     both = bot.reply("compare the TUF Gaming A15 and the ThinkPad T14", ChatState())
     assert both.kind == "comparison" and {x["id"] for x in both.laptops} == {1, 3}
     assert bot.reply("something like the TUF Gaming A15 under $2000", start).kind != "details"
+
+
+def test_a_question_about_the_second_one_is_not_answered_about_the_first(con, engine):
+    chat = Assistant(con, engine, min_mentions=1)
+    state = chat.reply("laptop under $1200", ChatState()).state
+    state = chat.reply("tell me about the first one", state).state
+    for question in ("how is the battery of the second one?", "is the fan of the 2nd one loud?"):
+        assert chat.reply(question, state).state.focus == state.shown[1], question
+    assert chat.reply("how is the battery?", state).state.focus == state.shown[0]
