@@ -18,7 +18,15 @@ import pandas as pd
 
 from laptopiq.language import bangla, spelling
 from laptopiq.recommend import PROFILES, WEAK_PART, Recommender
-from laptopiq.scope import ONLY, OTHER_BRANDS, from_listing, from_review, is_question, outside
+from laptopiq.scope import (
+    HISTORY_TOPIC,
+    ONLY,
+    OTHER_BRANDS,
+    from_listing,
+    from_review,
+    is_question,
+    outside,
+)
 from laptopiq.search.concepts import extract
 from laptopiq.search.engine import SearchEngine, SearchResult
 from laptopiq.search.filters import Filter, matching
@@ -28,6 +36,15 @@ SHOWN = 5
 MAX_TEXT = 200
 # Below 30% of the median price of laptops with the same processor family, RAM and graphics type.
 LOW_PRICE = 0.3
+
+# School subjects count only next to a word such as 'class', so 'browser history' is not one.
+_SUBJECT = (rf"(?:(?:(?:art|world|modern|ancient) )?history(?: of {HISTORY_TOPIC})?|physics|chemistry|biology|"
+            r"math(?:s|ematics)?|statistics|economics|geography|philosophy|psychology|sociology|"
+            r"anthropology|(?:english |bangla )?literature|linguistics|english|bangla|law|medicine|medical|nursing|pharmacy|"
+            r"politics|political science|social science|science|arts?)")
+_SUBJECTS = rf"{_SUBJECT}(?:(?:,? and |,? or |, |,? & | ?/ ?){_SUBJECT})*(?: lab)?"
+_LESSONS = (r"(?:class(?:es)?|courses?|lectures?|lessons?|students?|homework|assignments?|"
+            r"degrees?|major|stud(?:y|ies)|school|college|university)")
 
 USES = (  # first match wins
     ("machine learning", r"machine learning|deep learning|data scien(?:ce|tist)|\bml\b|"
@@ -48,7 +65,8 @@ USES = (  # first match wins
     ("travel", r"travel(?:l?ing|l?er|s)?|\bflights?\b|flying|commut\w*|on the go"),
     ("business", r"data analy\w+|power ?bi|business|office(?: work)?|excel|spreadsheets?|account(?:ing|s|ant)|(?:small |"
                  r"my )?(?:shop|store)\b|work from home"),
-    ("study", r"stud(?:y|ies|ying|ents?)|universit(?:y|ies)|college|school|campus|class(?:es)?|"
+    ("study", rf"\b{_SUBJECTS} {_LESSONS}\b|\b(?:stud(?:y|ies|ying)(?: for)?(?: an?| my| the)?|(?:majoring|{_LESSONS}) (?:in|of|on)) {_SUBJECTS}\b|"
+              r"stud(?:y|ies|ying|ents?)|universit(?:y|ies)|college|school|campus|class(?:es)?|"
               r"\buni\b|lectures?|homework|assignments?"),
     ("everyday", r"everyday(?: use)?|daily use|home use|brows(?:e|ing)|netflix|youtube|movies?|"
                  r"facebook|whatsapp|social media|\bnews\b|surfing|basic (?:use|tasks?)|normal use|general use|simple tasks?|emails?"),

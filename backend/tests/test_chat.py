@@ -1,4 +1,5 @@
 import re
+import time
 
 import pytest
 
@@ -442,6 +443,57 @@ def test_a_question_about_the_second_one_is_not_answered_about_the_first(con, en
                                      "Which laptop is good for my physics class?"])
 def test_a_school_subject_is_not_a_question_about_the_past(message):
     assert outside(message, listed=False, named=False) is None
+
+
+@pytest.mark.parametrize("message", [
+    "Which laptop is good for my history class?", "Which laptop is good for my physics class?",
+    "Which laptop is good for my history of art class?",
+    "laptop for my history of modern art course",
+    "laptop for a biology student", "I study economics, need a laptop",
+    "laptop for my math and physics homework", "laptop for a degree in law",
+    "laptop for a physics, chemistry, and biology student", "laptop for physics/chemistry class",
+    "She studies law and wants a laptop", "I'm majoring in sociology, what laptop should I get?",
+    "need a laptop for english literature classes", "laptop for law school",
+    "Which laptop is good for studying the history of art?"])
+def test_a_school_subject_is_read_as_study(bot, message):
+    reply = bot.reply(message, ChatState())
+    assert reply.kind == "results" and reply.state.use == "study"
+    assert not reply.unread and "I don't know" not in reply.text
+
+
+def test_other_words_next_to_class_are_still_named_as_not_understood(bot):
+    assert bot.reply("laptop for my zebra class", ChatState()).unread == "zebra"
+    assert bot.reply("gaming laptop for my math class", ChatState()).state.use == "gaming"
+
+
+@pytest.mark.parametrize("message", [
+    "what is the history of laptops in school?", "what is the history of Dell for students?",
+    "tell me about the history of Dell", "is the history of this brand good for a student?",
+    "What is Dell history?", "What is Lenovo's history?", "What is the history behind Dell?",
+    "what is the history of Lenovo student laptops?", "what is the history of Dell degrees?"])
+def test_the_history_of_a_company_is_refused_also_when_school_is_named(message):
+    assert outside(message, listed=False, named=True).startswith("I don't know. My data has no")
+
+
+@pytest.mark.parametrize("message", [
+    "which english course is best?", "recommend an online English course",
+    "how long is a law degree?", "how hard is a maths exam?", "should I take a physics course?"])
+def test_a_question_about_a_course_is_not_a_laptop_search(bot, message):
+    reply = bot.reply(message, ChatState())
+    assert reply.kind == "message" and "only have data about laptops" in reply.text
+
+
+def test_a_brand_next_to_history_is_kept(bot):
+    reply = bot.reply("laptop for history of Asus students", ChatState())
+    assert [f.label for f in reply.state.filters] == ["Brand: Asus"]
+
+
+@pytest.mark.parametrize("words", ["history of art or art or ", "history of law and law and ",
+                                   "history and history and ", "physics, ", "law / "])
+def test_a_long_list_of_subjects_is_read_quickly(bot, words):
+    start = time.perf_counter()
+    bot.reply((words * 500)[:500], ChatState())
+    assert time.perf_counter() - start < 1  # one version of the rule needed 20 seconds
 
 
 @pytest.mark.parametrize("message, listed, named", [

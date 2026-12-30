@@ -72,6 +72,16 @@ _TROUBLE = (r"\bmy (?:\w+ )?(?:wi-?fi|internet|laptop|computer|pc|screen|battery
             r"charging|booting|"
             r"starting)|wo ?n[o']?t (?:turn on|start|charge|boot)|keeps? (?:crashing|freezing|"
             r"restarting))\b")
+# A fixed list: with free words, 'history of Dell students' would hide the brand.
+HISTORY_TOPIC = (r"(?:(?:modern|ancient|world|western|islamic) )?(?:art|music|science|technology|"
+                 r"philosophy|medicine|literature|economics|mathematics|architecture|law|religion|"
+                 r"bangladesh|bengal|india|asia|europe|africa|america|islam)\b")
+# History as a school subject. Any other question about history is about a price or a company.
+_HISTORY = (r"(?<!\bfor )(?<!\bstudy )(?<!\bstudying )(?<!\bstudying the )"
+            r"(?<!\bdegree in )(?<!\bmajoring in )\bhistory\b"
+            rf"(?!(?: of {HISTORY_TOPIC})?(?:(?:/|, | and | or | & )\w+){{0,3}} "
+            r"(?:class(?:es)?|courses?|lectures?|lessons?|students?|homework|assignments?|exams?|degrees?|major|teachers?|"
+            r"professors?|essays?|projects?|school|college|university)\b)")
 _NO_DATA = (r"\b(?:resale|ceo|founders?|founded|owners?|headquarters?|stock price|shares|fps|"
             r"frames per second|"
             r"benchmarks?|geekbench|cinebench|lifespan|failure rates?|reliab\w+|release dates?|"
@@ -80,7 +90,7 @@ _NO_DATA = (r"\b(?:resale|ceo|founders?|founded|owners?|headquarters?|stock pric
             r"next (?:month|year)|"
             r"in (?:the )?future|prices? (?:drop|fall|rise|increase|go (?:up|down)))\b|"
             r"\b(?:good|better|best|bad|trusted) (?:company|brand)\b|"
-            r"\b(?:price|company|brand|repair|sales) history\b|\bhistory of\b|"
+            rf"{_HISTORY}|"
             r"\b(?:which|what) country\b|"
             r"\ban? \w+ company\b|\b(?:customers?|users|people|owners) (?:say|think|bought|buy)\b|"
             r"\b(?:after[- ]sales |repair )?service\b")
@@ -89,6 +99,12 @@ _MINE = (r"\b(?:it|its|this|that|these|those|they|them|first|second|third|1st|2n
          r"\bthe (?:battery|screen|display|keyboard|speakers?|webcam|touch ?pad|fans?|ports?|"
          r"price|weight|"
          r"graphics|processor|memory|ram|storage|build)\b")
+
+# 'Which english course is best?' asks about the course. 'Best for a law degree' does not.
+_ABOUT_A_COURSE = (rf"{_START}(?:suggest|recommend|which|what|best|should i take|"
+                   r"how (?:long|hard|much))\b"
+                   r"(?: (?!(?:for|ram|memory|storage)\b)\w+){0,5} (?:courses?|degrees?|exams?)\b|"
+                   r"\b(?:courses?|classes) near me\b")
 
 # Laptop makers people ask for. Those that are in the data are taken out in chat.py.
 OTHER_BRANDS = {"walton", "sony", "doel", "compaq", "ibm", "hasee", "vizio", "itel", "philips",
@@ -112,6 +128,8 @@ def outside(text: str, listed: bool, named: bool) -> str | None:
             before = low[:m.start("it")]
             if re.search(r"\b(?:best|good|better|suggest|recommend|which|what|top)\b", before):
                 return f"I don't know about “{m['it']}”: I only have data about laptops. {ONLY}"
+    if not (listed or named or re.search(_LAPTOP, low)) and re.search(_ABOUT_A_COURSE, low):
+        return f"I don't know about courses or exams: I only have data about laptops. {ONLY}"
     asks_for_one = re.search(_ASKS_FOR_ONE, low)
     if re.search(_TROUBLE, low) and not asks_for_one and (
             re.search(_QUESTION, low)
