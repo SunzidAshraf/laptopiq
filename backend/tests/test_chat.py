@@ -436,3 +436,16 @@ def test_a_question_about_the_second_one_is_not_answered_about_the_first(con, en
     for question in ("how is the battery of the second one?", "is the fan of the 2nd one loud?"):
         assert chat.reply(question, state).state.focus == state.shown[1], question
     assert chat.reply("how is the battery?", state).state.focus == state.shown[0]
+
+
+@pytest.mark.parametrize("message", ["Which laptop is good for my history class?",
+                                     "Which laptop is good for my physics class?"])
+def test_a_school_subject_is_not_a_question_about_the_past(message):
+    assert outside(message, listed=False, named=False) is None
+
+
+@pytest.mark.parametrize("message, listed, named", [
+    ("what is the price history of this laptop?", True, False),
+    ("what is the history of Lenovo?", False, True)])
+def test_price_and_company_history_are_not_in_the_data(message, listed, named):
+    assert outside(message, listed, named).startswith("I don't know. My data has no release dates")

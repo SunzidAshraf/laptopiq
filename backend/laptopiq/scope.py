@@ -79,8 +79,9 @@ _NO_DATA = (r"\b(?:resale|ceo|founders?|founded|owners?|headquarters?|stock pric
             r"come out|launch(?:ed|ing)?|customer (?:service|support)|last (?:\w+ ){0,2}years?|"
             r"next (?:month|year)|"
             r"in (?:the )?future|prices? (?:drop|fall|rise|increase|go (?:up|down)))\b|"
-            r"\b(?:good|better|best|bad|trusted) (?:company|brand)\b|\bhistory\b|\b(?:which|"
-            r"what) country\b|"
+            r"\b(?:good|better|best|bad|trusted) (?:company|brand)\b|"
+            r"\b(?:price|company|brand|repair|sales) history\b|\bhistory of\b|"
+            r"\b(?:which|what) country\b|"
             r"\ban? \w+ company\b|\b(?:customers?|users|people|owners) (?:say|think|bought|buy)\b|"
             r"\b(?:after[- ]sales |repair )?service\b")
 _MINE = (r"\b(?:it|its|this|that|these|those|they|them|first|second|third|1st|2nd|3rd|last|"
